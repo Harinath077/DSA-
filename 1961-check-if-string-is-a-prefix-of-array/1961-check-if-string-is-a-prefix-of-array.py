@@ -1,3 +1,11 @@
 class Solution:
     def isPrefixString(self, s: str, words: list[str]) -> bool:
-        return s in accumulate(words)
+        prefix = ""
+
+        for word in words:
+            prefix += word
+
+            if prefix == s:
+                return True
+
+        return False
