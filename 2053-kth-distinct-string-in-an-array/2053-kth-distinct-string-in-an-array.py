@@ -11,14 +11,14 @@ class Solution:
         
         # freq
         freq = {}
-        for char in arr:
-            freq[char] = freq.get(char, 0) + 1
+        for word in arr:
+            freq[word] = freq.get(word, 0) + 1
         # sequntial traversal
-        for key, val in freq.items():
-            if val == 1:
+        for word, cnt in freq.items():
+            if cnt == 1:
                 k -= 1
-            if k == 0:
-                return key
+                if k == 0:
+                    return word 
             
         return ""
                 
