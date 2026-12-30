@@ -1,3 +1,4 @@
+from collections import Counter
 class Solution:
     """  
     just do the frequency
@@ -10,9 +11,7 @@ class Solution:
     def kthDistinct(self, arr: list[str], k: int) -> str:
         
         # freq
-        freq = {}
-        for word in arr:
-            freq[word] = freq.get(word, 0) + 1
+        freq = Counter(arr)
         # sequntial traversal
         for word, cnt in freq.items():
             if cnt == 1:
