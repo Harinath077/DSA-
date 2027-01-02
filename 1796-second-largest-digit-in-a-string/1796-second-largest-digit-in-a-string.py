@@ -12,4 +12,4 @@ class Solution:
                     first = int(num)
                 elif int(num) > second and int(num) != first:
                     second = int(num)
-        return -1 if second == first else second
+        return second
