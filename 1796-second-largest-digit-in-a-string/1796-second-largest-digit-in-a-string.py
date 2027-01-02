@@ -1,16 +1,19 @@
 class Solution:
 
     def secondHighest(self, s: str) -> int:
-        first = second = -1
+       # frequency Array (Hashing)
+        seen = [False] * 10
 
         for ch in s:
             if ch.isdigit():
-                num = int(ch)
+                seen[int(ch)] += 1
 
-                if num > first:
-                    second = first
-                    first = num
-                elif first > num > second:
-                    second = num
+        count = 0
+        for num in range(9, -1, -1):
+            if seen[num]:
+                count += 1
+                if count == 2:
+                    return num
+        return -1
 
-        return second
+
